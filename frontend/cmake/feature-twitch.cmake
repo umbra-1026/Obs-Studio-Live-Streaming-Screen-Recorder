@@ -1,0 +1,8 @@
+if(TWITCH_CLIENTID AND TWITCH_HASH MATCHES "^(0|[a-fA-F0-9]+)$" AND TARGET OBS::browser-panels)
+  target_sources(Obs-Studio-Live-Streaming-Screen-Recorder PRIVATE oauth/TwitchAuth.cpp oauth/TwitchAuth.hpp)
+  target_enable_feature(Obs-Studio-Live-Streaming-Screen-Recorder "Twitch API connection" TWITCH_ENABLED)
+else()
+  target_disable_feature(Obs-Studio-Live-Streaming-Screen-Recorder "Twitch API connection")
+  set(TWITCH_CLIENTID "")
+  set(TWITCH_HASH "0")
+endif()

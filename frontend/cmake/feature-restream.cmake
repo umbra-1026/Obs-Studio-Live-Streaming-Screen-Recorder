@@ -1,0 +1,8 @@
+if(RESTREAM_CLIENTID AND RESTREAM_HASH MATCHES "^(0|[a-fA-F0-9]+)$" AND TARGET OBS::browser-panels)
+  target_sources(Obs-Studio-Live-Streaming-Screen-Recorder PRIVATE oauth/RestreamAuth.cpp oauth/RestreamAuth.hpp)
+  target_enable_feature(Obs-Studio-Live-Streaming-Screen-Recorder "Restream API connection" RESTREAM_ENABLED)
+else()
+  target_disable_feature(Obs-Studio-Live-Streaming-Screen-Recorder "Restream API connection")
+  set(RESTREAM_CLIENTID "")
+  set(RESTREAM_HASH "0")
+endif()
